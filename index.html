@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Dispen SMAN 1 Magetan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Plus+Jakarta+Sans', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(139, 0, 0, 0.1);
+        }
+
+        .gradient-red {
+            background: linear-gradient(135deg, #e11d48 0%, #9f1239 100%);
+        }
+
+        .nav-link.active {
+            background-color: #e11d48;
+            color: white;
+        }
+
+        .custom-shape-divider-bottom-1685412034 {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            transform: rotate(180deg);
+        }
+
+        .custom-shape-divider-bottom-1685412034 svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 60px;
+        }
+
+        .custom-shape-divider-bottom-1685412034 .shape-fill {
+            fill: #f8f9fa;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-3">
+                    <div class="bg-red-600 p-2 rounded-lg">
+                        <i class="fas fa-graduation-cap text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900 leading-tight">SMAN 1 Magetan</h1>
+                        <p class="text-xs text-red-600 font-semibold tracking-widest uppercase">E-Dispensasi</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-4">
+                    <button onclick="showPage('dashboard')" id="nav-dashboard" class="nav-link active px-4 py-2 rounded-full text-sm font-medium transition-all">Dashboard</button>
+                    <button onclick="showPage('form')" id="nav-form" class="nav-link text-gray-600 px-4 py-2 rounded-full text-sm font-medium hover:bg-red-50 transition-all">Ajukan Dispen</button>
+                    <button onclick="showPage('about')" id="nav-about" class="nav-link text-gray-600 px-4 py-2 rounded-full text-sm font-medium hover:bg-red-50 transition-all">Tentang</button>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-gray-600 p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page: Dashboard -->
+    <main id="page-dashboard" class="page-content">
+        <!-- Hero Section -->
+        <section class="relative gradient-red text-white pt-16 pb-32 px-4 overflow-hidden">
+            <div class="max-w-7xl mx-auto relative z-10 text-center">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-4">Selamat Datang di E-Dispensasi Smasameta</h2>
+                <p class="text-lg opacity-90 mb-8 max-w-2xl mx-auto font-light">
+                    Sistem digitalisasi pengajuan dispensasi siswa SMAN 1 Magetan. Cepat, transparan, dan terintegrasi.
+                </p>
+                <button onclick="showPage('form')" class="bg-white text-red-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-red-50 transition-all transform hover:scale-105">
+                    Mulai Pengajuan <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+            <div class="custom-shape-divider-bottom-1685412034">
+                <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                    <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Stats/Features -->
+        <section class="max-w-7xl mx-auto px-4 -mt-16 relative z-20">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-2xl flex items-start gap-4 transform transition hover:-translate-y-1">
+                    <div class="bg-red-100 p-3 rounded-xl"><i class="fas fa-bolt text-red-600 text-2xl"></i></div>
+                    <div>
+                        <h3 class="font-bold text-gray-800 text-lg">Proses Kilat</h3>
+                        <p class="text-sm text-gray-500">Pengisian form hanya 2 menit langsung tervalidasi dan akan ada panggilan.</p>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl flex items-start gap-4 transform transition hover:-translate-y-1">
+                    <div class="bg-red-100 p-3 rounded-xl"><i class="fas fa-leaf text-red-600 text-2xl"></i></div>
+                    <div>
+                        <h3 class="font-bold text-gray-800 text-lg">Paperless</h3>
+                        <p class="text-sm text-gray-500">Mendukung gerakan adiwiyata tanpa penggunaan kertas fisik berlebih.</p>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl flex items-start gap-4 transform transition hover:-translate-y-1">
+                    <div class="bg-red-100 p-3 rounded-xl"><i class="fas fa-shield-alt text-red-600 text-2xl"></i></div>
+                    <div>
+                        <h3 class="font-bold text-gray-800 text-lg">Tercatat Aman</h3>
+                        <p class="text-sm text-gray-500">Semua riwayat dispensasi tersimpan rapi di database sekolah.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Page: Form -->
+    <main id="page-form" class="page-content hidden py-12 px-4">
+        <div class="max-w-3xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100">
+                <div class="gradient-red p-8 text-white">
+                    <h2 class="text-3xl font-bold">Formulir Pengajuan</h2>
+                    <p class="opacity-80">Lengkapi data di bawah ini dengan sebenar-benarnya.</p>
+                </div>
+                
+                <form id="dispenForm" class="p-8 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Nama -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-gray-700">Nama Lengkap Siswa</label>
+                            <input type="text" id="nama" required placeholder="Masukkan nama lengkap" 
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-red-500 outline-none transition-all">
+                        </div>
+
+                        <!-- No HP -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-gray-700">No. WhatsApp</label>
+                            <input type="tel" id="no_hp" required placeholder="08xxxxxx" 
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-red-500 outline-none transition-all">
+                        </div>
+
+                        <!-- Kelas -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-gray-700">Kelas</label>
+                            <select id="kelas" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-red-500 outline-none transition-all">
+                                <option value="" disabled selected>Pilih Kelas</option>
+                                <optgroup label="Kelas X">
+                                    <option>X-1</option><option>X-2</option><option>X-3</option><option>X-4</option><option>X-5</option>
+                                    <option>X-6</option><option>X-7</option><option>X-8</option><option>X-9</option><option>X-10</option>
+                                </optgroup>
+                                <optgroup label="Kelas XI IPA">
+                                    <option>XI-1 IPA</option><option>XI-2 IPA</option><option>XI-3 IPA</option><option>XI-4 IPA</option><option>XI-5 IPA</option><option>XI-6 IPA</option>
+                                </optgroup>
+                                <optgroup label="Kelas XI IPS">
+                                    <option>XI-7 IPS</option><option>XI-8 IPS</option><option>XI-9 IPS</option><option>XI-10 IPS</option>
+                                </optgroup>
+                                <optgroup label="Kelas XII IPA">
+                                    <option>XII-1 IPA</option><option>XII-2 IPA</option><option>XII-3 IPA</option><option>XII-4 IPA</option><option>XII-5 IPA</option><option>XII-6 IPA</option>
+                                </optgroup>
+                                <optgroup label="Kelas XII IPS">
+                                    <option>XII-7 IPS</option><option>XII-8 IPS</option><option>XII-9 IPS</option><option>XII-10 IPS</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <!-- No Absen -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-gray-700">Nomor Absen</label>
+                            <input type="number" id="absen" required min="1" max="50" placeholder="Contoh: 12"
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-red-500 outline-none transition-all">
+                        </div>
+
+                        <!-- Guru Pembina -->
+                        <div class="space-y-2 md:col-span-2">
+                            <label class="text-sm font-semibold text-gray-700">Guru Pembina / Mapel Terkait</label>
+                            <input type="text" id="guru" required placeholder="Nama guru yang memberikan izin" 
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-red-500 outline-none transition-all">
+                        </div>
+
+                        <!-- BARU: Alasan Dispensasi -->
+                        <div class="space-y-2 md:col-span-2">
+                            <label class="text-sm font-semibold text-gray-700">Alasan Dispensasi</label>
+                            <textarea id="alasan" required rows="2" placeholder="Sebutkan alasan atau keperluan Anda (Contoh: Mengikuti Lomba Basket)" 
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-red-500 outline-none transition-all resize-none"></textarea>
+                        </div>
+
+                        <!-- BARU: Tempat Dispensasi -->
+                        <div class="space-y-2 md:col-span-2">
+                            <label class="text-sm font-semibold text-gray-700">Tempat / Tujuan Dispensasi</label>
+                            <input type="text" id="tempat" required placeholder="Ke mana Anda akan pergi? (Contoh: GOR Magetan / Ruang OSIS)" 
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-red-500 outline-none transition-all">
+                        </div>
+
+                        <!-- Waktu -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-gray-700">Dari Jam</label>
+                            <input type="time" id="jam_mulai" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-red-500 outline-none transition-all">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-gray-700">Sampai Jam</label>
+                            <input type="time" id="jam_selesai" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-red-500 outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <div class="pt-6">
+                        <button type="submit" class="w-full gradient-red text-white py-4 rounded-xl font-bold text-lg shadow-lg hover:opacity-90 transition-all transform hover:scale-[1.01] active:scale-95">
+                            Kirim Pengajuan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Page: About -->
+    <main id="page-about" class="page-content hidden py-12 px-4">
+        <div class="max-w-3xl mx-auto text-center space-y-8">
+            <div class="bg-white p-10 rounded-3xl shadow-xl border border-gray-100">
+                <i class="fas fa-info-circle text-red-600 text-5xl mb-6"></i>
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Tentang E-Dispen</h2>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    E-Dispen adalah aplikasi internal SMAN 1 Magetan untuk mempermudah manajemen izin keluar kelas bagi siswa. 
+                    Aplikasi ini dikembangkan untuk meningkatkan efisiensi administrasi sekolah dan memastikan keamanan siswa selama jam pelajaran.
+                </p>
+                <div class="grid grid-cols-2 gap-4 text-left">
+                    <div class="p-4 bg-red-50 rounded-2xl">
+                        <p class="font-bold text-red-800">Alamat</p>
+                        <p class="text-sm text-red-600">Jl. Jendral Sudirman No. 10, Magetan</p>
+                    </div>
+                    <div class="p-4 bg-red-50 rounded-2xl">
+                        <p class="font-bold text-red-800">Kontak IT</p>
+                        <p class="text-sm text-red-600">it.support@sman1magetan.sch.id</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Success -->
+    <div id="modal-success" class="fixed inset-0 bg-black/60 z-[100] hidden flex items-center justify-center px-4">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full text-center border-t-8 border-red-600">
+            <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-check text-4xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Pengajuan Terkirim!</h3>
+            <div class="bg-gray-50 p-4 rounded-2xl text-left text-sm text-gray-600 mb-6 space-y-1" id="summary-content">
+                <!-- Konten ringkasan akan diisi lewat JS -->
+            </div>
+            <p class="text-gray-500 mb-6 text-sm">Data telah masuk ke sistem piket SMAN 1 Magetan. Silahkan tunjukkan notifikasi ini jika diperlukan.</p>
+            <button onclick="closeModal()" class="w-full py-3 bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold transition-all shadow-md">
+                Selesai
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-4">
+                <div class="bg-white/10 p-3 rounded-2xl">
+                    <i class="fas fa-school text-3xl text-red-500"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-xl uppercase tracking-wider">SMAN 1 MAGETAN</p>
+                    <p class="text-gray-400 text-sm italic">"We are the leader not follower"</p>
+                </div>
+            </div>
+            <div class="text-center md:text-right text-gray-400 text-sm">
+                <p>&copy; 2026 Tim IT SMAN 1 Magetan. All Rights Reserved.</p>
+                <p>Jl. Jendral Sudirman No. 10, Magetan, Jawa Timur</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * Fungsi untuk berpindah halaman secara dinamis
+         */
+        function showPage(pageId) {
+            const targetPage = document.getElementById('page-' + pageId);
+            if (!targetPage) return;
+
+            document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+            targetPage.classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-link').forEach(l => {
+                l.classList.remove('active', 'bg-red-600', 'text-white');
+                l.classList.add('text-gray-600');
+            });
+            
+            const activeNav = document.getElementById('nav-' + pageId);
+            if (activeNav) {
+                activeNav.classList.add('active', 'bg-red-600', 'text-white');
+                activeNav.classList.remove('text-gray-600');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Event Listener untuk Form
+        const form = document.getElementById('dispenForm');
+        if (form) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Ambil data dari semua kolom termasuk yang baru
+                const formData = {
+                    nama: document.getElementById('nama').value,
+                    kelas: document.getElementById('kelas').value,
+                    alasan: document.getElementById('alasan').value,
+                    tempat: document.getElementById('tempat').value,
+                    waktu: document.getElementById('jam_mulai').value + ' - ' + document.getElementById('jam_selesai').value
+                };
+
+                // Isi ringkasan di modal
+                const summaryHtml = `
+                    <p><strong>Nama:</strong> ${formData.nama}</p>
+                    <p><strong>Kelas:</strong> ${formData.kelas}</p>
+                    <p><strong>Alasan:</strong> ${formData.alasan}</p>
+                    <p><strong>Tujuan:</strong> ${formData.tempat}</p>
+                    <p><strong>Waktu:</strong> ${formData.waktu}</p>
+                `;
+                document.getElementById('summary-content').innerHTML = summaryHtml;
+
+                const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbztUStvmjBpknnZWp7GbClY73T1LKADmnmUOOlPKfGv5GAzSqX1-9dSvA98u9RUbgo4/exec";
+
+fetch(SCRIPT_URL, {
+    method: "POST",
+    body: JSON.stringify({
+        nama: document.getElementById('nama').value,
+        no_hp: document.getElementById('no_hp').value,
+        kelas: document.getElementById('kelas').value,
+        absen: document.getElementById('absen').value,
+        guru: document.getElementById('guru').value,
+        alasan: document.getElementById('alasan').value,
+        tempat: document.getElementById('tempat').value,
+        jam_mulai: document.getElementById('jam_mulai').value,
+        jam_selesai: document.getElementById('jam_selesai').value
+    })
+})
+.then(response => response.json())
+.then(data => {
+    if (data.status === "success") {
+        document.getElementById('modal-success').classList.remove('hidden');
+        form.reset();
+    } else {
+        alert("Terjadi kesalahan saat mengirim data.");
+        console.error(data);
+    }
+})
+.catch(error => {
+    alert("Gagal menghubungkan ke server.");
+    console.error(error);
+});
+
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('modal-success').classList.add('hidden');
+            showPage('dashboard');
+        }
+    </script>
+</body>
+</html>
